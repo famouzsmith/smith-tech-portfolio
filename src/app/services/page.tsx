@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import CallToAction from "@/components/ui/CallToAction";
 import Container from "@/components/ui/Container";
+import Typewriter from "@/components/ui/Typewriter";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -29,13 +30,16 @@ export default function ServicesPage() {
             <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-ink sm:text-5xl lg:text-6xl">
               {site.servicesPage.headline}
             </h1>
+            <p className="mt-3 text-xl font-bold tracking-tight text-accent-deep sm:text-2xl">
+              <Typewriter phrases={site.typewriter.services} />
+            </p>
           </div>
         </Container>
       </section>
 
       <section className="pb-16 sm:pb-20">
         <Container>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {site.services.map((service, index) => (
               <article
                 key={service.title}

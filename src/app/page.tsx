@@ -5,6 +5,7 @@ import ServicesPreview from "@/components/home/ServicesPreview";
 import FeaturedProjects from "@/components/projects/FeaturedProjects";
 import CallToAction from "@/components/ui/CallToAction";
 import Container from "@/components/ui/Container";
+import Typewriter from "@/components/ui/Typewriter";
 import { site } from "@/data/site";
 
 const homeTitle = `${site.name} | ${site.title}`;
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
 
 export default function Home() {
   const credibilityChips = [
-    "2+ years experience",
+    `${site.yearsExperience}+ years experience`,
     `${site.services.length} service areas`,
     `${site.projects.length} projects`,
   ];
@@ -45,7 +46,11 @@ export default function Home() {
                 {site.name}
               </h1>
               <p className="mt-2 text-xl font-bold tracking-tight text-accent-deep sm:mt-3 sm:text-3xl lg:text-4xl">
-                {site.title}
+                <Typewriter
+                  phrases={site.typewriter.homeRoles}
+                  loop
+                  accessibleText={site.title}
+                />
               </p>
               <p className="mt-4 max-w-2xl text-base leading-7 text-muted sm:mt-5 sm:text-lg sm:leading-8">
                 {site.home.heroIntro}

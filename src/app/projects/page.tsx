@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import ProjectsGallery from "@/components/projects/ProjectsGallery";
 import Container from "@/components/ui/Container";
+import { site } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Selected graphic design projects.",
+  description: site.projectsPage.metaDescription,
 };
 
 export default function ProjectsPage() {

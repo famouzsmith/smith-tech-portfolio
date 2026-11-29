@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import CallToAction from "@/components/ui/CallToAction";
 import Container from "@/components/ui/Container";
+import Typewriter from "@/components/ui/Typewriter";
 import WhatIDoIcon from "@/components/ui/WhatIDoIcon";
 import { site } from "@/data/site";
 
@@ -31,7 +32,7 @@ export default function AboutPage() {
                 {site.about.eyebrow}
               </p>
               <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-ink sm:text-5xl lg:text-6xl">
-                {site.about.headline}
+                <Typewriter phrases={site.typewriter.about} />
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-muted">
                 {site.about.intro}
@@ -78,7 +79,7 @@ export default function AboutPage() {
           <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
             {site.about.whatIDoTitle}
           </h2>
-          <div className="mt-8 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {site.about.whatIDo.map((item) => (
               <article
                 key={item.title}

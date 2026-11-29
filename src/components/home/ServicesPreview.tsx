@@ -10,7 +10,7 @@ export default function ServicesPreview() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-accent-deep sm:text-sm">
-              Services
+              {site.home.servicesEyebrow}
             </p>
             <h2 className="mt-3 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
               {site.about.whatIDoTitle}
@@ -21,11 +21,11 @@ export default function ServicesPreview() {
             href="/services"
             className="inline-flex min-h-11 items-center rounded-full px-4 py-2 text-base font-bold text-accent-deep transition-colors hover:bg-accent-soft"
           >
-            View services
+            {site.home.servicesLinkLabel}
           </Link>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {site.about.whatIDo.map((item) => (
             <Link
               key={item.title}

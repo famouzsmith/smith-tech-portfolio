@@ -40,7 +40,13 @@ export type ExperienceItem = {
   period?: string;
 };
 
-export type AboutCardIcon = "web" | "branding" | "support" | "leadership";
+export type AboutCardIcon =
+  | "web"
+  | "ai"
+  | "branding"
+  | "photography"
+  | "support"
+  | "leadership";
 
 export type AboutCard = {
   title: string;
@@ -71,9 +77,19 @@ export type SiteConfig = {
   brand: string;
   tagline: string;
   title: string;
+  yearsExperience: number;
+  metaDescription: string;
+  typewriter: {
+    homeRoles: string[];
+    about: string[];
+    services: string[];
+    contact: string[];
+  };
   home: {
     heroBadge: string;
     heroIntro: string;
+    servicesEyebrow: string;
+    servicesLinkLabel: string;
   };
   shortBio: string;
   bio: string;
@@ -114,6 +130,9 @@ export type SiteConfig = {
     metaTitle: string;
     metaDescription: string;
   };
+  projectsPage: {
+    metaDescription: string;
+  };
   contactCta: {
     eyebrow: string;
     heading: string;
@@ -152,21 +171,38 @@ export const site = {
   brand: "SMITH TECH",
   tagline: "Web · Graphics · Technical Support",
   title: "Web Developer, Creative Designer & Technical Support",
+  yearsExperience: 2,
+  metaDescription:
+    "Smith Ishaku builds websites, designs brands, shoots photos, and uses AI-assisted workflows across digital and print work.",
+  typewriter: {
+    homeRoles: [
+      "Web Developer",
+      "Creative Designer",
+      "Technical Support Specialist",
+      "AI-Assisted Developer",
+      "Photographer",
+    ],
+    about: ["Web Developer, Creative Designer and Team Lead"],
+    services: ["Everything your brand needs, from code to camera."],
+    contact: ["Let's work together."],
+  },
   home: {
     heroBadge: "Founder, Smith Tech",
     heroIntro:
-      "I build websites, design brands, and keep computers running, from the first line of code to Windows setup and virus removal.",
+      "I build websites, design brands, shoot photos, and keep computers running, using AI-assisted workflows to turn ideas into practical digital work.",
+    servicesEyebrow: "Services",
+    servicesLinkLabel: "View services",
   },
   shortBio:
-    "I connect digital products with physical branding from the first line of code to the final printed flyer.",
-  bio: "I don't just write code I build businesses. With over 2 years of experience, I bridge digital software and physical branding, from the first line of code to the final printed flyer. As Team Lead at Mind Upgrade Global Consult, I direct creative projects and guide teams to deliver excellence.",
+    "I build websites, design brands, shoot photos, and use AI-assisted workflows across digital and print work.",
+  bio: "I don't just write code, I build businesses. With over 2 years of experience, I bridge digital software and physical branding, from the first line of code to the final printed flyer. I also use AI-assisted workflows and photography. As Team Lead at Mind Upgrade Global Consult, I direct creative projects and guide teams to deliver excellence.",
   role: "Team Lead at Mind Upgrade Global Consult",
   email: "famouzsmith0@gmail.com",
   whatsapp: "https://wa.me/2347089906211",
   cvUrl: "/smith-ishaku-cv.pdf",
   profileImage: "/images/profile/smith-ishaku.jpg",
   profileImageAlt:
-    "Portrait of Smith Ishaku, web developer and creative designer",
+    "Portrait of Smith Ishaku, web developer, creative designer and photographer",
   nav: [
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
@@ -179,13 +215,20 @@ export const site = {
       title: "Web Development",
       skills: [
         "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
         "Angular",
         "Node.js",
-        "TypeScript",
         "HTML5",
         "CSS3",
+        "JavaScript",
         "Responsive UI/UX",
+        "AI-Assisted Development",
       ],
+    },
+    {
+      title: "AI & Prompting",
+      skills: ["Prompt Writing", "AI Coding Agents", "AI-Assisted Design"],
     },
     {
       title: "Graphics & Branding",
@@ -195,6 +238,15 @@ export const site = {
         "Corel Draw",
         "Illustrator",
         "Digital Art",
+      ],
+    },
+    {
+      title: "Photography & Photo Editing",
+      skills: [
+        "Event Coverage",
+        "Church Events",
+        "Outdoor Photo Shoots",
+        "Photo Editing (Photoshop)",
       ],
     },
     {
@@ -423,20 +475,33 @@ export const site = {
     eyebrow: "About",
     headline: "Web Developer, Creative Designer and Team Lead",
     intro:
-      "I'm Smith Ishaku, a Computer Science graduate and founder of Smith Tech. I build websites and web apps, design brands, and deliver print work, and I lead teams that get it done.",
+      "I'm Smith Ishaku, a Computer Science graduate and founder of Smith Tech. I build websites and web apps, design brands, deliver print work, handle photography and photo editing, and use AI-assisted workflows. I also lead teams that get it done.",
     cvLabel: "Download CV",
     servicesLabel: "View Services & Skills",
     whatIDoTitle: "What I do",
     whatIDo: [
       {
         title: "Websites & Web Apps",
-        description: "Websites and web apps.",
+        description:
+          "Websites and web apps, from the first line of code to responsive pages.",
         icon: "web",
       },
       {
-        title: "Branding and Print",
+        title: "AI & Prompting",
+        description:
+          "Prompt writing and AI-assisted workflows for development and design.",
+        icon: "ai",
+      },
+      {
+        title: "Branding and Design",
         description: "Brand design and print work.",
         icon: "branding",
+      },
+      {
+        title: "Photography",
+        description:
+          "Event, church, and outdoor photo shoots with photo editing.",
+        icon: "photography",
       },
       {
         title: "Technical Support",
@@ -491,7 +556,7 @@ export const site = {
     ],
     metaTitle: "About",
     metaDescription:
-      "I'm Smith Ishaku, a Computer Science graduate and founder of Smith Tech. I build websites and web apps, design brands, and deliver print work, and I lead teams that get it done.",
+      "I'm Smith Ishaku, a Computer Science graduate and founder of Smith Tech. I build websites, design brands, handle photography, and use AI-assisted workflows.",
   },
   servicesPage: {
     eyebrow: "Services",
@@ -505,7 +570,10 @@ export const site = {
     ],
     metaTitle: "Services & Skills",
     metaDescription:
-      "Web Development, Graphics & Branding, Printing & Business Services, Leadership & Management.",
+      "Web Development, AI & Prompting, Graphics & Branding, Photography & Photo Editing, Printing & Business Services, Leadership & Management.",
+  },
+  projectsPage: {
+    metaDescription: "Selected graphic design and creative work.",
   },
   contactCta: {
     eyebrow: "Next step",
@@ -517,7 +585,7 @@ export const site = {
     eyebrow: "Contact",
     headline: "Let's work together",
     intro:
-      "I'm open to web, design and print projects and job opportunities.",
+      "I'm open to web, AI-assisted design, branding, photography, print and support projects, and job opportunities.",
     whatsappTitle: "WhatsApp",
     whatsappLabel: "Chat on WhatsApp",
     emailTitle: "Email",
@@ -525,7 +593,7 @@ export const site = {
     cvLabel: "Download CV",
     metaTitle: "Contact",
     metaDescription:
-      "I'm open to web, design and print projects and job opportunities. Get in touch with Smith Ishaku.",
+      "I'm open to web, AI-assisted design, branding, photography, print and support projects, and job opportunities. Get in touch with Smith Ishaku.",
   },
   experience: [
     {

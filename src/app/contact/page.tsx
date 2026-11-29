@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Container from "@/components/ui/Container";
+import Typewriter from "@/components/ui/Typewriter";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -27,7 +28,7 @@ export default function ContactPage() {
             {site.contactPage.eyebrow}
           </p>
           <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-ink sm:text-5xl lg:text-6xl">
-            {site.contactPage.headline}
+            <Typewriter phrases={site.typewriter.contact} />
           </h1>
           <p className="mt-5 text-lg leading-8 text-muted">
             {site.contactPage.intro}

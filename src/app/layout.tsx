@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     default: `${site.name} | ${site.title}`,
     template: `%s | ${site.name}`,
   },
-  description: site.bio,
+  description: site.metaDescription,
   applicationName: site.brand,
   authors: [{ name: site.name }],
   creator: site.name,
