@@ -1,32 +1,44 @@
-# SMITH TECH Portfolio
+# Smith Ishaku | Portfolio (SMITH TECH)
 
-The personal portfolio website for Smith Ishaku — Web Developer & Creative Designer.
+Personal portfolio of Smith Ishaku, web developer, creative designer and technical support specialist. Live site: https://smith-ishaku.vercel.app
 
-## Stack
+## Features
 
-- Next.js (App Router)
+- Responsive mobile-first design
+- Projects gallery with a details popup
+- Accessible typewriter text
+- All content in one data file
+
+## Tech stack
+
+- Next.js
 - TypeScript
 - Tailwind CSS
-- Vercel
+- Deployed on Vercel
 
-## Local development
+## Run locally
 
 ```powershell
 npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+Open http://localhost:3000.
 
-## Scripts
+## Add new work
 
-```powershell
-npm run dev
-npm run build
-npm run start
-npm run lint
-```
+1. Drop images in `new-work`.
+2. Run `npm run add-work`.
+3. Add them to `src/data/site.ts`.
 
-## Content
+## Project structure
 
-All site text, services, projects, and social links live in `src/data/site.ts`.
+- `src/app/` — routes and global styles
+- `src/components/` — layout, home, project, and UI components
+- `src/data/site.ts` — site content
+- `public/images/` — optimized images
+- `new-work/` — original images before processing
+
+## Contact
+
+[Contact page](https://smith-ishaku.vercel.app/contact)

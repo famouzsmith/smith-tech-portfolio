@@ -3,9 +3,12 @@
 import {
   useEffect,
   useMemo,
+  useRef,
   useState,
   useSyncExternalStore,
 } from "react";
+
+const INITIAL_DELAY = 400;
 
 type TypewriterProps = {
   phrases: string[];
@@ -48,9 +51,9 @@ function getVisibilityServerSnapshot() {
 export default function Typewriter({
   phrases,
   loop = false,
-  typeSpeed = 55,
-  deleteSpeed = 25,
-  pause = 1200,
+  typeSpeed = 95,
+  deleteSpeed = 50,
+  pause = 2000,
   accessibleText,
 }: TypewriterProps) {
   const prefersReducedMotion = useSyncExternalStore<boolean | null>(
@@ -66,6 +69,7 @@ export default function Typewriter({
   const [animatedText, setAnimatedText] = useState("");
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
+  const hasStartedRef = useRef(false);
 
   const stablePhrase = phrases[0] ?? "";
   const activePhrase = phrases[phraseIndex] ?? "";
@@ -100,6 +104,8 @@ export default function Typewriter({
       delay = pause;
     } else if (isDeleting && animatedText === "") {
       delay = 0;
+    } else if (!isDeleting && animatedText === "" && !hasStartedRef.current) {
+      delay = INITIAL_DELAY;
     } else {
       delay = isDeleting ? deleteSpeed : typeSpeed;
     }
@@ -116,6 +122,10 @@ export default function Typewriter({
           setIsDeleting(false);
           setPhraseIndex((index) => (index + 1) % phrases.length);
           return;
+        }
+
+        if (!isDeleting) {
+          hasStartedRef.current = true;
         }
 
         setAnimatedText((current) =>
