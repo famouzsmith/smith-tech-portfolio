@@ -17,6 +17,12 @@ export default function ProjectModal({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const previouslyFocusedRef = useRef<HTMLElement | null>(null);
+  const imageClassName =
+    project?.imageFit === "cover"
+      ? "object-cover object-top"
+      : "object-contain p-2";
+  const actionClassName =
+    "inline-flex min-h-11 min-w-0 items-center justify-center rounded-full border px-3 py-2 text-xs font-bold leading-tight transition-colors sm:px-4 sm:text-sm sm:flex-1";
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -106,23 +112,64 @@ export default function ProjectModal({
                 fill
                 loading="lazy"
                 sizes="(min-width: 1024px) 80vw, 92vw"
-                className="object-contain"
+                className={imageClassName}
               />
             </div>
           </div>
 
           <p className="mt-5 leading-7 text-muted">{project.description}</p>
 
-          <ul className="mt-4 flex flex-wrap gap-2" aria-label="Project tags">
-            {project.tags.map((tag) => (
-              <li
-                key={tag}
-                className="max-w-full break-words rounded-full bg-accent-soft px-3 py-1.5 text-xs font-semibold text-accent-deep"
-              >
-                {tag}
-              </li>
-            ))}
-          </ul>
+          {project.tech.length > 0 ? (
+            <ul
+              aria-label={`Technologies used in ${project.title}`}
+              className="mt-4 flex flex-wrap gap-2"
+            >
+              {project.tech.map((tech) => (
+                <li
+                  key={tech}
+                  className="max-w-full break-words rounded-full bg-accent-soft px-3 py-1.5 text-xs font-semibold text-accent-deep"
+                >
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+
+          {project.liveUrl || project.githubUrl ? (
+            <div
+              role="group"
+              aria-label={`Project links for ${project.title}`}
+              className="mt-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap"
+            >
+              {project.liveUrl ? (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open live demo for ${project.title} in a new tab`}
+                  className={`${actionClassName} border-transparent bg-accent-strong text-white shadow-sm hover:bg-accent-deep ${
+                    project.liveUrl && project.githubUrl ? "" : "col-span-2"
+                  }`}
+                >
+                  Live Demo
+                </a>
+              ) : null}
+
+              {project.githubUrl ? (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View ${project.title} source code on GitHub in a new tab`}
+                  className={`${actionClassName} border-line bg-surface text-ink hover:border-accent-strong hover:bg-accent-soft hover:text-accent-deep ${
+                    project.liveUrl && project.githubUrl ? "" : "col-span-2"
+                  }`}
+                >
+                  GitHub
+                </a>
+              ) : null}
+            </div>
+          ) : null}
         </div>
       ) : null}
     </dialog>

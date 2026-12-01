@@ -1,9 +1,15 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
 import ProjectCard from "@/components/projects/ProjectCard";
+import ProjectModal from "@/components/projects/ProjectModal";
 import Container from "@/components/ui/Container";
+import type { Project } from "@/data/site";
 import { site } from "@/data/site";
 
 export default function FeaturedProjects() {
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const featuredProjects = site.projects.filter((project) => project.featured);
 
   return (
@@ -29,9 +35,18 @@ export default function FeaturedProjects() {
 
         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {featuredProjects.map((project) => (
-            <ProjectCard key={project.slug} project={project} href="/projects" />
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              onOpen={setSelectedProject}
+            />
           ))}
         </div>
+
+        <ProjectModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
       </Container>
     </section>
   );

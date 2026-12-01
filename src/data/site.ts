@@ -14,10 +14,13 @@ export type Project = {
   summary: string;
   description: string;
   tags: string[];
+  tech: string[];
   image: string;
   imageAlt: string;
+  imageFit?: "cover" | "contain";
   featured: boolean;
   liveUrl?: string;
+  githubUrl?: string;
 };
 
 export type Service = {
@@ -279,14 +282,90 @@ export const site = {
   ],
   projects: [
     {
+      slug: "maikatako-website",
+      title: "Maikatako Website",
+      category: "web",
+      summary: "Company website for Maikatako Nigeria Limited.",
+      description:
+        "Company website for Maikatako Nigeria Limited, covering pure water, fish farming, cattle, general contracting, real estate and road transportation. Designed and built with AI-assisted workflows.",
+      tags: [],
+      tech: ["Next.js", "Tailwind CSS", "AI-Assisted Development"],
+      image: "/images/projects/maikatako-website.webp",
+      imageAlt: "Screenshot of the Maikatako website",
+      imageFit: "cover",
+      featured: true,
+      liveUrl: "https://maikatako.vercel.app",
+    },
+    {
+      slug: "mindupgrade-website",
+      title: "Mind Upgrade Website",
+      category: "web",
+      summary: "Website for Mind Upgrade Global Consult.",
+      description:
+        "Website for Mind Upgrade Global Consult, designed and built with AI-assisted workflows.",
+      tags: [],
+      tech: ["AI-Assisted Development"],
+      image: "/images/projects/mindupgrade-website.webp",
+      imageAlt: "Screenshot of the Mind Upgrade website",
+      imageFit: "cover",
+      featured: true,
+    },
+    {
+      slug: "smith-ishaku-portfolio",
+      title: "Smith Ishaku Portfolio",
+      category: "web",
+      summary: "My personal portfolio website.",
+      description: "My personal portfolio, designed and built with AI-assisted workflows.",
+      tags: [],
+      tech: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
+      image: "/images/projects/smith-ishaku-portfolio.webp",
+      imageAlt: "Screenshot of the Smith Ishaku portfolio website",
+      imageFit: "cover",
+      featured: true,
+      liveUrl: "https://smith-ishaku.vercel.app",
+      githubUrl: "https://github.com/famouzsmith/smith-tech-portfolio",
+    },
+    {
+      slug: "kasu-navigator",
+      title: "KASU Navigator",
+      category: "web",
+      summary: "Campus navigation system.",
+      description: "A navigation system to help students find their way around the institution.",
+      tags: [],
+      tech: ["Angular", "Vercel"],
+      image: "/images/projects/kasu-navigator.webp",
+      imageAlt: "Screenshot of the KASU Navigator website",
+      imageFit: "cover",
+      featured: false,
+      liveUrl: "https://kasu-navigator.vercel.app",
+    },
+    {
+      slug: "smith-tech-first-portfolio",
+      title: "Smith Tech First Portfolio",
+      category: "web",
+      summary: "My first portfolio website.",
+      description:
+        "My first portfolio website, built with Angular and Bootstrap and later upgraded to the current Next.js version.",
+      tags: [],
+      tech: ["Angular", "Bootstrap"],
+      image: "/images/projects/smith-tech-first-portfolio.webp",
+      imageAlt: "Screenshot of the Smith Tech first portfolio website",
+      imageFit: "cover",
+      featured: false,
+      liveUrl: "https://smith-tech.vercel.app",
+      githubUrl: "https://github.com/famouzsmith/my-portfolio",
+    },
+    {
       slug: "affordable",
       title: "Affordable",
       category: "graphics",
       summary: "Flyer design.",
       description: "Flyer design.",
       tags: ["Graphic Design", "Flyer"],
+      tech: ["Graphic Design", "Flyer"],
       image: "/images/projects/affordable.webp",
       imageAlt: "Affordable flyer design",
+      imageFit: "contain",
       featured: false,
     },
     {
@@ -296,8 +375,10 @@ export const site = {
       summary: "Event flyer design.",
       description: "Event flyer design.",
       tags: ["Graphic Design", "Flyer"],
+      tech: ["Graphic Design", "Flyer"],
       image: "/images/projects/georgia.webp",
       imageAlt: "Georgia event flyer design",
+      imageFit: "contain",
       featured: false,
     },
     {
@@ -307,8 +388,10 @@ export const site = {
       summary: "Event flyer design.",
       description: "Event flyer design.",
       tags: ["Graphic Design", "Flyer"],
+      tech: ["Graphic Design", "Flyer"],
       image: "/images/projects/georg.webp",
       imageAlt: "Georg event flyer design",
+      imageFit: "contain",
       featured: false,
     },
     {
@@ -318,8 +401,10 @@ export const site = {
       summary: "Collection design.",
       description: "Collection design.",
       tags: ["Graphic Design", "Collection"],
+      tech: ["Graphic Design", "Collection"],
       image: "/images/projects/isah-collection.webp",
       imageAlt: "Isah Collection graphic design",
+      imageFit: "contain",
       featured: false,
     },
     {
@@ -329,8 +414,10 @@ export const site = {
       summary: "Graphic design piece.",
       description: "Graphic design piece.",
       tags: ["Graphic Design"],
+      tech: ["Graphic Design"],
       image: "/images/projects/mama-smith.webp",
       imageAlt: "Mama Smith graphic design piece",
+      imageFit: "contain",
       featured: false,
     },
     {
@@ -340,8 +427,10 @@ export const site = {
       summary: "Brand design.",
       description: "Brand design.",
       tags: ["Graphic Design", "Brand"],
+      tech: ["Graphic Design", "Brand"],
       image: "/images/projects/mirrian-scent.webp",
       imageAlt: "Mirrian Scent brand design",
+      imageFit: "contain",
       featured: false,
     },
     {
@@ -351,8 +440,10 @@ export const site = {
       summary: "Services flyer design.",
       description: "Services flyer design.",
       tags: ["Graphic Design", "Flyer"],
+      tech: ["Graphic Design", "Flyer"],
       image: "/images/projects/services.webp",
       imageAlt: "Services flyer design",
+      imageFit: "contain",
       featured: false,
     },
     {
@@ -362,8 +453,10 @@ export const site = {
       summary: "Tech graphic design.",
       description: "Tech graphic design.",
       tags: ["Graphic Design"],
+      tech: ["Graphic Design"],
       image: "/images/projects/tech.webp",
       imageAlt: "Tech graphic design",
+      imageFit: "contain",
       featured: false,
     },
     {
@@ -373,9 +466,11 @@ export const site = {
       summary: "Brand design.",
       description: "Brand design.",
       tags: ["Graphic Design", "Brand"],
+      tech: ["Graphic Design", "Brand"],
       image: "/images/projects/sharon-brand.webp",
       imageAlt: "Sharon Brand graphic design",
-      featured: true,
+      imageFit: "contain",
+      featured: false,
     },
     {
       slug: "main-card",
@@ -384,9 +479,11 @@ export const site = {
       summary: "Business card design.",
       description: "Business card design.",
       tags: ["Graphic Design", "Business Card"],
+      tech: ["Graphic Design", "Business Card"],
       image: "/images/projects/main-card.webp",
       imageAlt: "Main Card business card design",
-      featured: true,
+      imageFit: "contain",
+      featured: false,
     },
     {
       slug: "jonathan-peter",
@@ -395,8 +492,10 @@ export const site = {
       summary: "Event flyer design.",
       description: "Event flyer design.",
       tags: ["Graphic Design", "Flyer"],
+      tech: ["Graphic Design", "Flyer"],
       image: "/images/projects/jonathan-peter.webp",
       imageAlt: "Jonathan Peter event flyer design",
+      imageFit: "contain",
       featured: false,
     },
     {
@@ -406,9 +505,11 @@ export const site = {
       summary: "Collection design.",
       description: "Collection design.",
       tags: ["Graphic Design", "Collection"],
+      tech: ["Graphic Design", "Collection"],
       image: "/images/projects/gems-collection.webp",
       imageAlt: "Gems Collection graphic design",
-      featured: true,
+      imageFit: "contain",
+      featured: false,
     },
     {
       slug: "grad",
@@ -417,8 +518,10 @@ export const site = {
       summary: "Graduation design.",
       description: "Graduation design.",
       tags: ["Graphic Design", "Graduation"],
+      tech: ["Graphic Design", "Graduation"],
       image: "/images/projects/grad.webp",
       imageAlt: "Grad design",
+      imageFit: "contain",
       featured: false,
     },
     {
@@ -428,8 +531,10 @@ export const site = {
       summary: "Graduation design.",
       description: "Graduation design.",
       tags: ["Graphic Design", "Graduation"],
+      tech: ["Graphic Design", "Graduation"],
       image: "/images/projects/graduation.webp",
       imageAlt: "Graduation design",
+      imageFit: "contain",
       featured: false,
     },
     {
@@ -439,8 +544,10 @@ export const site = {
       summary: "Cuisine design.",
       description: "Cuisine design.",
       tags: ["Graphic Design", "Cuisine"],
+      tech: ["Graphic Design", "Cuisine"],
       image: "/images/projects/cuisine.webp",
       imageAlt: "Cuisine graphic design",
+      imageFit: "contain",
       featured: false,
     },
   ],
@@ -573,7 +680,7 @@ export const site = {
       "Web Development, AI & Prompting, Graphics & Branding, Photography & Photo Editing, Printing & Business Services, Leadership & Management.",
   },
   projectsPage: {
-    metaDescription: "Selected graphic design and creative work.",
+    metaDescription: "Selected web development and graphic design work.",
   },
   contactCta: {
     eyebrow: "Next step",
