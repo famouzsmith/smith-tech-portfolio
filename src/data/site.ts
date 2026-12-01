@@ -317,7 +317,13 @@ export const site = {
       summary: "My personal portfolio website.",
       description: "My personal portfolio, designed and built with AI-assisted workflows.",
       tags: [],
-      tech: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
+      tech: [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Vercel",
+        "AI-Assisted Development",
+      ],
       image: "/images/projects/smith-ishaku-portfolio.webp",
       imageAlt: "Screenshot of the Smith Ishaku portfolio website",
       imageFit: "cover",
@@ -338,6 +344,7 @@ export const site = {
       imageFit: "cover",
       featured: false,
       liveUrl: "https://kasu-navigator.vercel.app",
+      githubUrl: "https://github.com/famouzsmith/KASU-student-navigation",
     },
     {
       slug: "smith-tech-first-portfolio",
