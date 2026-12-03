@@ -35,6 +35,45 @@ export type SocialLink = {
   handle?: string;
 };
 
+export type ContactChannelIcon =
+  | "WhatsApp"
+  | "Email"
+  | "LinkedIn"
+  | "Instagram"
+  | "X"
+  | "Facebook";
+
+export type ContactChannel = {
+  icon: ContactChannelIcon;
+  name: string;
+  description: string;
+  handle: string;
+  href: string;
+  actionLabel: string;
+  external: boolean;
+};
+
+export type ContactFormCopy = {
+  nameLabel: string;
+  nameError: string;
+  emailLabel: string;
+  emailOptionalLabel: string;
+  emailError: string;
+  messageLabel: string;
+  messageError: string;
+  characterCountLabel: string;
+  errorPrefix: string;
+  whatsappAction: string;
+  emailAction: string;
+  note: string;
+  messageIntro: string;
+  nameFieldLabel: string;
+  emailFieldLabel: string;
+  messageFieldLabel: string;
+  emailSubjectPrefix: string;
+  maxMessageLength: number;
+};
+
 export type ExperienceItem = {
   role: string;
   company: string;
@@ -146,10 +185,11 @@ export type SiteConfig = {
     eyebrow: string;
     headline: string;
     intro: string;
-    whatsappTitle: string;
-    whatsappLabel: string;
-    emailTitle: string;
-    socialsTitle: string;
+    directTitle: string;
+    directContacts: ContactChannel[];
+    formTitle: string;
+    form: ContactFormCopy;
+    closingTitle: string;
     cvLabel: string;
     metaTitle: string;
     metaDescription: string;
@@ -168,6 +208,15 @@ export const categoryFilters = [
   { value: "graphics", label: "Graphics" },
   { value: "support", label: "Technical Support" },
 ] as const satisfies ReadonlyArray<{ value: ProjectFilter; label: string }>;
+
+const emailAddress = "famouzsmith0@gmail.com";
+const whatsappUrl = "https://wa.me/2347089906211";
+const socialUrls = {
+  linkedin: "https://www.linkedin.com/in/smith-tech-6565b01b5",
+  instagram: "https://www.instagram.com/smith_ishaku",
+  x: "https://x.com/officailfamous",
+  facebook: "https://www.facebook.com/smith.monet.94",
+} as const;
 
 export const site = {
   name: "Smith Ishaku",
@@ -200,8 +249,8 @@ export const site = {
     "I build websites, design brands, shoot photos, and use AI-assisted workflows across digital and print work.",
   bio: "I don't just write code, I build businesses. With over 2 years of experience, I bridge digital software and physical branding, from the first line of code to the final printed flyer. I also use AI-assisted workflows and photography. As Team Lead at Mind Upgrade Global Consult, I direct creative projects and guide teams to deliver excellence.",
   role: "Team Lead at Mind Upgrade Global Consult",
-  email: "famouzsmith0@gmail.com",
-  whatsapp: "https://wa.me/2347089906211",
+  email: emailAddress,
+  whatsapp: whatsappUrl,
   cvUrl: "/smith-ishaku-cv.pdf",
   profileImage: "/images/profile/smith-ishaku.jpg",
   profileImageAlt:
@@ -561,28 +610,28 @@ export const site = {
   socials: [
     {
       name: "LinkedIn",
-      href: "https://www.linkedin.com/in/smith-tech-6565b01b5",
-      handle: "Smith Tech",
+      href: socialUrls.linkedin,
+      handle: "Smith Ishaku",
     },
     {
       name: "Instagram",
-      href: "https://www.instagram.com/smith_ishaku",
+      href: socialUrls.instagram,
       handle: "@smith_ishaku",
     },
     {
       name: "X",
-      href: "https://x.com/officailfamous",
+      href: socialUrls.x,
       handle: "@officailfamous",
     },
     {
       name: "Facebook",
-      href: "https://www.facebook.com/smith.monet.94",
-      handle: "Smith Ishaku",
+      href: socialUrls.facebook,
+      handle: "smith.monet.94",
     },
     {
       name: "WhatsApp",
-      href: "https://wa.me/2347089906211",
-      handle: "+234 708 990 6211",
+      href: whatsappUrl,
+      handle: "Chat with me",
     },
   ],
   about: {
@@ -700,10 +749,85 @@ export const site = {
     headline: "Let's work together",
     intro:
       "I'm open to web, AI-assisted design, branding, photography, print and support projects, and job opportunities.",
-    whatsappTitle: "WhatsApp",
-    whatsappLabel: "Chat on WhatsApp",
-    emailTitle: "Email",
-    socialsTitle: "Socials",
+    directTitle: "Direct contact",
+    directContacts: [
+      {
+        icon: "WhatsApp",
+        name: "WhatsApp",
+        description: "Chat about a project or ask a quick question.",
+        handle: "Chat with me",
+        href: whatsappUrl,
+        actionLabel: "Start chat",
+        external: true,
+      },
+      {
+        icon: "Email",
+        name: "Email",
+        description: "Send a brief, document, or detailed request.",
+        handle: emailAddress,
+        href: `mailto:${emailAddress}`,
+        actionLabel: "Send email",
+        external: false,
+      },
+      {
+        icon: "LinkedIn",
+        name: "LinkedIn",
+        description: "Connect with me professionally.",
+        handle: "Smith Ishaku",
+        href: socialUrls.linkedin,
+        actionLabel: "View profile",
+        external: true,
+      },
+      {
+        icon: "Instagram",
+        name: "Instagram",
+        description: "See my design and photo work.",
+        handle: "@smith_ishaku",
+        href: socialUrls.instagram,
+        actionLabel: "View profile",
+        external: true,
+      },
+      {
+        icon: "X",
+        name: "X",
+        description: "Follow updates and send a short message.",
+        handle: "@officailfamous",
+        href: socialUrls.x,
+        actionLabel: "View profile",
+        external: true,
+      },
+      {
+        icon: "Facebook",
+        name: "Facebook",
+        description: "Message me or follow my work.",
+        handle: "smith.monet.94",
+        href: socialUrls.facebook,
+        actionLabel: "View profile",
+        external: true,
+      },
+    ],
+    formTitle: "Send a message",
+    form: {
+      nameLabel: "Name",
+      nameError: "Please enter your name.",
+      emailLabel: "Email",
+      emailOptionalLabel: "(optional)",
+      emailError: "Please enter a valid email address.",
+      messageLabel: "Message",
+      messageError: "Please enter a message.",
+      characterCountLabel: "characters",
+      errorPrefix: "Error:",
+      whatsappAction: "Send via WhatsApp",
+      emailAction: "Send by email",
+      note: "Your message opens in WhatsApp or your email app and is not stored on this site.",
+      messageIntro: "Hello Smith, I found you through your portfolio.",
+      nameFieldLabel: "Name:",
+      emailFieldLabel: "Email:",
+      messageFieldLabel: "Message:",
+      emailSubjectPrefix: "Portfolio enquiry from",
+      maxMessageLength: 1000,
+    },
+    closingTitle: "Prefer direct email?",
     cvLabel: "Download CV",
     metaTitle: "Contact",
     metaDescription:

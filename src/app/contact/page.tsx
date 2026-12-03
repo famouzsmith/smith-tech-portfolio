@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import ContactForm from "@/components/contact/ContactForm";
 import Container from "@/components/ui/Container";
+import PlatformIcon from "@/components/ui/PlatformIcon";
 import Typewriter from "@/components/ui/Typewriter";
 import { site } from "@/data/site";
 
@@ -18,8 +20,6 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  const socials = site.socials.filter((social) => social.name !== "WhatsApp");
-
   return (
     <section className="py-16 sm:py-24 lg:py-28">
       <Container>
@@ -35,60 +35,55 @@ export default function ContactPage() {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2">
-          <article className="flex flex-col rounded-2xl border border-line bg-surface p-6 shadow-sm sm:p-8">
-            <h2 className="text-xl font-bold text-ink">
-              {site.contactPage.whatsappTitle}
-            </h2>
-            <a
-              href={site.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex min-h-11 w-fit items-center justify-center rounded-full bg-accent-strong px-5 py-2.5 text-base font-bold text-on-accent shadow-sm transition-colors hover:bg-accent-hover"
-            >
-              {site.contactPage.whatsappLabel}
-            </a>
-          </article>
-
-          <article className="flex flex-col rounded-2xl border border-line bg-surface p-6 shadow-sm sm:p-8">
-            <h2 className="text-xl font-bold text-ink">
-              {site.contactPage.emailTitle}
-            </h2>
-            <a
-              href={`mailto:${site.email}`}
-              className="mt-6 inline-flex min-h-11 items-center break-all text-base font-semibold text-accent-deep transition-colors hover:text-accent sm:text-lg"
-            >
-              {site.email}
-            </a>
-          </article>
-        </div>
-
-        <div className="mt-12">
-          <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-            {site.contactPage.socialsTitle}
+        <section
+          aria-labelledby="direct-contact-title"
+          className="mt-12"
+        >
+          <h2
+            id="direct-contact-title"
+            className="text-2xl font-bold tracking-tight text-ink sm:text-3xl"
+          >
+            {site.contactPage.directTitle}
           </h2>
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-            {socials.map((social) => (
-              <li key={social.name}>
-                <a
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between gap-4 rounded-2xl border border-line bg-surface p-4 shadow-sm transition-colors hover:border-accent-strong hover:bg-accent-soft"
-                >
-                  <span>
-                    <span className="block break-words text-base font-bold text-ink sm:text-sm">
-                      {social.name}
-                    </span>
-                    {social.handle ? (
-                      <span className="mt-0.5 block break-words text-base text-muted sm:text-sm">
-                        {social.handle}
-                      </span>
-                    ) : null}
+
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            {site.contactPage.directContacts.map((channel) => (
+              <article
+                key={channel.name}
+                className="flex h-full flex-col rounded-2xl border border-line bg-surface p-5 shadow-sm sm:p-6"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent-deep">
+                    <PlatformIcon
+                      name={channel.icon}
+                      className="h-5 w-5"
+                    />
                   </span>
+                  <span className="max-w-[72%] break-words rounded-full bg-accent-soft px-3 py-1 text-right text-xs font-semibold leading-5 text-accent-deep">
+                    {channel.handle}
+                  </span>
+                </div>
+
+                <h3 className="mt-4 text-xl font-bold tracking-tight text-ink">
+                  {channel.name}
+                </h3>
+                <p className="mt-1 text-base leading-7 text-muted sm:text-sm">
+                  {channel.description}
+                </p>
+
+                <a
+                  href={channel.href}
+                  target={channel.external ? "_blank" : undefined}
+                  rel={
+                    channel.external ? "noopener noreferrer" : undefined
+                  }
+                  aria-label={`${channel.actionLabel}: ${channel.name}`}
+                  className="mt-5 inline-flex min-h-11 w-fit items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm font-bold text-ink transition-colors hover:border-accent-strong hover:bg-accent-soft hover:text-accent-deep"
+                >
+                  {channel.actionLabel}
                   <svg
                     aria-hidden="true"
-                    className="h-4 w-4 shrink-0 text-accent-deep"
+                    className="h-4 w-4 shrink-0"
                     fill="none"
                     stroke="currentColor"
                     strokeLinecap="round"
@@ -99,20 +94,57 @@ export default function ContactPage() {
                     <path d="M7 17 17 7M9 7h8v8" />
                   </svg>
                 </a>
-              </li>
+              </article>
             ))}
-          </ul>
-        </div>
+          </div>
+        </section>
 
-        <div className="mt-10">
-          <a
-            href={site.cvUrl}
-            download
-            className="inline-flex min-h-11 items-center justify-center rounded-full border border-line bg-surface px-4 py-2 text-base font-bold text-ink transition-colors hover:border-accent-strong hover:bg-accent-soft hover:text-accent-deep"
+        <section
+          aria-labelledby="contact-form-title"
+          className="mt-12 max-w-4xl"
+        >
+          <h2
+            id="contact-form-title"
+            className="text-2xl font-bold tracking-tight text-ink sm:text-3xl"
           >
-            {site.contactPage.cvLabel}
-          </a>
-        </div>
+            {site.contactPage.formTitle}
+          </h2>
+          <ContactForm
+            copy={site.contactPage.form}
+            email={site.email}
+            whatsappUrl={site.whatsapp}
+          />
+        </section>
+
+        <section
+          aria-labelledby="contact-closing-title"
+          className="mt-12"
+        >
+          <div className="rounded-3xl border border-line bg-surface p-6 shadow-sm sm:p-8">
+            <h2
+              id="contact-closing-title"
+              className="text-2xl font-bold tracking-tight text-ink sm:text-3xl"
+            >
+              {site.contactPage.closingTitle}
+            </h2>
+
+            <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <a
+                href={`mailto:${site.email}`}
+                className="inline-flex min-h-11 items-center break-all text-base font-semibold text-accent-deep transition-colors hover:text-accent sm:text-lg"
+              >
+                {site.email}
+              </a>
+              <a
+                href={site.cvUrl}
+                download
+                className="inline-flex min-h-11 w-fit items-center justify-center rounded-full border border-line bg-surface px-5 py-2.5 text-base font-bold text-ink transition-colors hover:border-accent-strong hover:bg-accent-soft hover:text-accent-deep"
+              >
+                {site.contactPage.cvLabel}
+              </a>
+            </div>
+          </div>
+        </section>
       </Container>
     </section>
   );

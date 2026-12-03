@@ -22,6 +22,7 @@
   --image-frame: #ffffff;
   --logo-ring: #cbd5e1;
   --shadow-color: rgb(15 23 42 / 0.1);
+  --error: #b91c1c;
 }
 
 [data-theme="dark"] {
@@ -45,6 +46,7 @@
   --image-frame: #ffffff;
   --logo-ring: #94a3b8;
   --shadow-color: rgb(0 0 0 / 0.55);
+  --error: #f87171;
 }
 
 @theme inline {
@@ -63,6 +65,7 @@
   --color-focus: var(--focus-ring);
   --color-image-frame: var(--image-frame);
   --color-logo-ring: var(--logo-ring);
+  --color-error: var(--error);
   --shadow-sm: 0 1px 3px 0 var(--shadow-color),
     0 1px 2px -1px var(--shadow-color);
   --shadow-lg: 0 10px 15px -3px var(--shadow-color),
