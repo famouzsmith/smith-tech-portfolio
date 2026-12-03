@@ -14,6 +14,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://smith-ishaku.vercel.app"),
   title: {
     default: `${site.name} | ${site.title}`,
     template: `%s | ${site.name}`,
@@ -24,13 +25,14 @@ export const metadata: Metadata = {
   creator: site.name,
   openGraph: {
     type: "website",
-    locale: "en_US",
-    siteName: site.brand,
+    siteName: `${site.name} | ${site.brand}`,
+    url: "/",
+    locale: "en_NG",
     title: `${site.name} | ${site.title}`,
     description: site.shortBio,
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: `${site.name} | ${site.title}`,
     description: site.shortBio,
   },

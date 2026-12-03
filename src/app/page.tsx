@@ -7,23 +7,21 @@ import CallToAction from "@/components/ui/CallToAction";
 import Container from "@/components/ui/Container";
 import Typewriter from "@/components/ui/Typewriter";
 import { site } from "@/data/site";
+import { createOpenGraph, createTwitter } from "@/lib/seo";
 
 const homeTitle = `${site.name} | ${site.title}`;
 
 export const metadata: Metadata = {
   description: site.home.heroIntro,
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    siteName: site.brand,
+  openGraph: createOpenGraph({
     title: homeTitle,
     description: site.home.heroIntro,
-  },
-  twitter: {
-    card: "summary",
+    path: "/",
+  }),
+  twitter: createTwitter({
     title: homeTitle,
     description: site.home.heroIntro,
-  },
+  }),
 };
 
 export default function Home() {

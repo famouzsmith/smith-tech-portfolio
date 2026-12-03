@@ -6,19 +6,22 @@ import Container from "@/components/ui/Container";
 import Typewriter from "@/components/ui/Typewriter";
 import WhatIDoIcon from "@/components/ui/WhatIDoIcon";
 import { site } from "@/data/site";
+import { createOpenGraph, createTwitter } from "@/lib/seo";
+
+const aboutTitle = `${site.about.metaTitle} | ${site.name}`;
 
 export const metadata: Metadata = {
   title: site.about.metaTitle,
   description: site.about.metaDescription,
-  openGraph: {
-    title: `${site.about.metaTitle} | ${site.name}`,
+  openGraph: createOpenGraph({
+    title: aboutTitle,
     description: site.about.metaDescription,
-  },
-  twitter: {
-    card: "summary",
-    title: `${site.about.metaTitle} | ${site.name}`,
+    path: "/about",
+  }),
+  twitter: createTwitter({
+    title: aboutTitle,
     description: site.about.metaDescription,
-  },
+  }),
 };
 
 export default function AboutPage() {

@@ -2,10 +2,22 @@ import type { Metadata } from "next";
 import ProjectsGallery from "@/components/projects/ProjectsGallery";
 import Container from "@/components/ui/Container";
 import { site } from "@/data/site";
+import { createOpenGraph, createTwitter } from "@/lib/seo";
+
+const projectsTitle = `Projects | ${site.name}`;
 
 export const metadata: Metadata = {
   title: "Projects",
   description: site.projectsPage.metaDescription,
+  openGraph: createOpenGraph({
+    title: projectsTitle,
+    description: site.projectsPage.metaDescription,
+    path: "/projects",
+  }),
+  twitter: createTwitter({
+    title: projectsTitle,
+    description: site.projectsPage.metaDescription,
+  }),
 };
 
 export default function ProjectsPage() {

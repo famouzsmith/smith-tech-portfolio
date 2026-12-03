@@ -4,19 +4,22 @@ import Container from "@/components/ui/Container";
 import PlatformIcon from "@/components/ui/PlatformIcon";
 import Typewriter from "@/components/ui/Typewriter";
 import { site } from "@/data/site";
+import { createOpenGraph, createTwitter } from "@/lib/seo";
+
+const contactTitle = `${site.contactPage.metaTitle} | ${site.name}`;
 
 export const metadata: Metadata = {
   title: site.contactPage.metaTitle,
   description: site.contactPage.metaDescription,
-  openGraph: {
-    title: `${site.contactPage.metaTitle} | ${site.name}`,
+  openGraph: createOpenGraph({
+    title: contactTitle,
     description: site.contactPage.metaDescription,
-  },
-  twitter: {
-    card: "summary",
-    title: `${site.contactPage.metaTitle} | ${site.name}`,
+    path: "/contact",
+  }),
+  twitter: createTwitter({
+    title: contactTitle,
     description: site.contactPage.metaDescription,
-  },
+  }),
 };
 
 export default function ContactPage() {

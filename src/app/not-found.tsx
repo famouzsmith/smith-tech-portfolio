@@ -1,10 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
+import { site } from "@/data/site";
+import { createOpenGraph, createTwitter } from "@/lib/seo";
+
+const notFoundTitle = `Page Not Found | ${site.name}`;
+const notFoundDescription = "The page you are looking for does not exist.";
 
 export const metadata: Metadata = {
   title: "Page Not Found",
-  description: "The page you are looking for does not exist.",
+  description: notFoundDescription,
+  openGraph: createOpenGraph({
+    title: notFoundTitle,
+    description: notFoundDescription,
+    path: "/404",
+  }),
+  twitter: createTwitter({
+    title: notFoundTitle,
+    description: notFoundDescription,
+  }),
 };
 
 export default function NotFound() {

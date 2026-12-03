@@ -3,19 +3,22 @@ import CallToAction from "@/components/ui/CallToAction";
 import Container from "@/components/ui/Container";
 import Typewriter from "@/components/ui/Typewriter";
 import { site } from "@/data/site";
+import { createOpenGraph, createTwitter } from "@/lib/seo";
+
+const servicesTitle = `${site.servicesPage.metaTitle} | ${site.name}`;
 
 export const metadata: Metadata = {
   title: site.servicesPage.metaTitle,
   description: site.servicesPage.metaDescription,
-  openGraph: {
-    title: `${site.servicesPage.metaTitle} | ${site.name}`,
+  openGraph: createOpenGraph({
+    title: servicesTitle,
     description: site.servicesPage.metaDescription,
-  },
-  twitter: {
-    card: "summary",
-    title: `${site.servicesPage.metaTitle} | ${site.name}`,
+    path: "/services",
+  }),
+  twitter: createTwitter({
+    title: servicesTitle,
     description: site.servicesPage.metaDescription,
-  },
+  }),
 };
 
 export default function ServicesPage() {
