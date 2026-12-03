@@ -25,7 +25,7 @@ export default function ProjectCard({ project, onOpen }: ProjectCardProps) {
       aria-labelledby={`project-${project.slug}-title`}
       className="rounded-2xl border border-line bg-surface p-3 shadow-sm transition-colors hover:border-accent-strong hover:bg-canvas sm:p-4"
     >
-      <span className="relative block aspect-[4/5] w-full overflow-hidden rounded-xl border border-line bg-surface shadow-sm">
+      <span className="relative block aspect-[4/5] w-full overflow-hidden rounded-xl border border-line bg-image-frame shadow-sm">
         <Image
           src={project.image}
           alt={project.imageAlt}
@@ -87,7 +87,7 @@ export default function ProjectCard({ project, onOpen }: ProjectCardProps) {
           onClick={() => onOpen(project)}
           aria-haspopup="dialog"
           aria-label={`View details for ${project.title}`}
-          className={`${actionClassName} col-span-2 border-transparent bg-accent-strong text-white shadow-sm hover:bg-accent-deep sm:flex-1`}
+          className={`${actionClassName} col-span-2 border-transparent bg-accent-strong text-on-accent shadow-sm hover:bg-accent-hover sm:flex-1`}
         >
           View details
         </button>

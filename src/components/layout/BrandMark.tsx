@@ -16,7 +16,7 @@ export default function BrandMark() {
         height={400}
         preload
         sizes="(min-width: 640px) 48px, 44px"
-        className="h-11 w-11 shrink-0 rounded-xl object-contain sm:h-12 sm:w-12"
+        className="h-11 w-11 shrink-0 rounded-xl object-contain ring-1 ring-logo-ring ring-offset-2 ring-offset-surface sm:h-12 sm:w-12"
       />
       <span className="flex min-w-0 flex-col">
         <span className="text-sm font-extrabold tracking-[0.16em] text-ink sm:text-base">

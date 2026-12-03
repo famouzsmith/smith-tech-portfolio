@@ -44,7 +44,7 @@ export default function ContactPage() {
               href={site.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex min-h-11 w-fit items-center justify-center rounded-full bg-accent-strong px-5 py-2.5 text-base font-bold text-white shadow-sm transition-colors hover:bg-accent-deep"
+              className="mt-6 inline-flex min-h-11 w-fit items-center justify-center rounded-full bg-accent-strong px-5 py-2.5 text-base font-bold text-on-accent shadow-sm transition-colors hover:bg-accent-hover"
             >
               {site.contactPage.whatsappLabel}
             </a>
@@ -56,7 +56,7 @@ export default function ContactPage() {
             </h2>
             <a
               href={`mailto:${site.email}`}
-              className="mt-6 inline-flex min-h-11 items-center break-all text-base font-semibold text-accent-deep transition-colors hover:text-accent-strong sm:text-lg"
+              className="mt-6 inline-flex min-h-11 items-center break-all text-base font-semibold text-accent-deep transition-colors hover:text-accent sm:text-lg"
             >
               {site.email}
             </a>

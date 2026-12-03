@@ -66,7 +66,7 @@ export default function ProjectModal({
           onClose();
         }
       }}
-      className="m-auto max-h-[92dvh] w-[min(92vw,72rem)] overflow-y-auto rounded-3xl border border-line bg-surface p-0 text-ink shadow-xl backdrop:bg-ink/60"
+      className="m-auto max-h-[92dvh] w-[min(92vw,72rem)] overflow-y-auto rounded-3xl border border-line bg-surface p-0 text-ink shadow-xl backdrop:bg-overlay"
     >
       {project ? (
         <div className="p-4 pb-safe-modal sm:p-6">
@@ -104,7 +104,7 @@ export default function ProjectModal({
             </button>
           </div>
 
-          <div className="mt-5 flex justify-center rounded-2xl border border-line bg-surface p-2 shadow-sm sm:p-4">
+          <div className="mt-5 flex justify-center rounded-2xl border border-line bg-image-frame p-2 shadow-sm sm:p-4">
             <div className="relative h-[min(55dvh,30rem)] min-h-[12rem] w-full">
               <Image
                 src={project.image}
@@ -147,7 +147,7 @@ export default function ProjectModal({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Open live demo for ${project.title} in a new tab`}
-                  className={`${actionClassName} border-transparent bg-accent-strong text-white shadow-sm hover:bg-accent-deep ${
+                  className={`${actionClassName} border-transparent bg-accent-strong text-on-accent shadow-sm hover:bg-accent-hover ${
                     project.liveUrl && project.githubUrl ? "" : "col-span-2"
                   }`}
                 >

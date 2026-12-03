@@ -42,7 +42,7 @@ export default function AboutPage() {
                 <a
                   href={site.cvUrl}
                   download
-                  className="inline-flex min-h-11 items-center justify-center rounded-full bg-accent-strong px-6 py-3 text-base font-bold text-white shadow-sm transition-colors hover:bg-accent-deep sm:text-base"
+                  className="inline-flex min-h-11 items-center justify-center rounded-full bg-accent-strong px-6 py-3 text-base font-bold text-on-accent shadow-sm transition-colors hover:bg-accent-hover sm:text-base"
                 >
                   {site.about.cvLabel}
                 </a>
@@ -56,7 +56,7 @@ export default function AboutPage() {
             </div>
 
             <div className="mx-auto w-full max-w-sm lg:max-w-none">
-              <div className="rounded-[2rem] border border-line bg-surface p-3 shadow-sm">
+              <div className="rounded-[2rem] border border-line bg-image-frame p-3 shadow-sm">
                 <div className="overflow-hidden rounded-[1.5rem] bg-accent-soft">
                   <Image
                     src={site.profileImage}

@@ -35,7 +35,7 @@ export default function Home() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-canvas via-canvas to-accent-soft/70 pb-8 pt-10 sm:pb-12 sm:pt-20 lg:pb-14 lg:pt-24">
+      <section className="relative overflow-hidden bg-gradient-to-br from-canvas via-canvas to-accent-soft pb-8 pt-10 sm:pb-12 sm:pt-20 lg:pb-14 lg:pt-24">
         <Container className="relative">
           <div className="grid items-center gap-8 sm:gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
             <div className="max-w-2xl">
@@ -59,7 +59,7 @@ export default function Home() {
               <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
                 <Link
                   href="/projects"
-                  className="inline-flex min-h-11 items-center justify-center rounded-full bg-accent-strong px-6 py-3 text-base font-bold text-white shadow-sm transition-colors hover:bg-accent-deep sm:text-base"
+                  className="inline-flex min-h-11 items-center justify-center rounded-full bg-accent-strong px-6 py-3 text-base font-bold text-on-accent shadow-sm transition-colors hover:bg-accent-hover sm:text-base"
                 >
                   View Projects
                 </Link>
@@ -89,7 +89,7 @@ export default function Home() {
                 className="pointer-events-none absolute -right-8 -top-8 h-40 w-40 opacity-30"
                 style={{
                   backgroundImage:
-                    "radial-gradient(circle, #4facfe 1px, transparent 1px)",
+                    "radial-gradient(circle, var(--pattern-dot) 1px, transparent 1px)",
                   backgroundSize: "18px 18px",
                 }}
               />
@@ -98,7 +98,7 @@ export default function Home() {
                 className="pointer-events-none absolute -bottom-10 -left-10 h-36 w-36 rounded-full bg-accent/10 blur-2xl"
               />
 
-              <div className="relative rounded-[2rem] border border-line bg-surface p-3 shadow-lg">
+              <div className="relative rounded-[2rem] border border-line bg-image-frame p-3 shadow-lg">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-accent-soft">
                   <Image
                     src={site.profileImage}
